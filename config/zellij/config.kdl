@@ -472,7 +472,7 @@ show_startup_tips false
 //   - "quit" (quit without asking)
 //   - "detach" (detach without asking)
 //
-// on_quit "ask_quit"
+on_quit "quit"
 
 // Which bars a new session starts with hidden
 // Options:
@@ -493,6 +493,7 @@ show_startup_tips false
 terminal {
     font "MesloLGS Nerd Font"
     terminal_requests "existing_session"
+    font_size 10
 }
 
 keybinds primary="Alt" secondary="Ctrl Alt" {

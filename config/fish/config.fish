@@ -23,9 +23,9 @@ function git-auth
 end
 abbr -a pyso 'git-auth; source (git rev-parse --show-toplevel)/.venv/bin/activate.fish'
 
-abbr -a la 'eza -a'
-abbr -a ll 'eza -alh'
-abbr -a ls 'eza -lh'
+abbr -a la 'eza --icons --group-directories-first -a'
+abbr -a ll 'eza --icons --group-directories-first -alh'
+abbr -a ls 'eza --icons --group-directories-first -lh'
 
 abbr -a vi 'nvim'
 abbr -a vim 'nvim'
