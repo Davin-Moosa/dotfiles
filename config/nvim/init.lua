@@ -13,6 +13,7 @@ opt.signcolumn = 'yes'
 
 -- line wrap
 opt.breakindent = true
+opt.linebreak = true
 opt.wrap = false
 
 -- indents
