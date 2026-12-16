@@ -144,7 +144,7 @@ web_client {
 //   - detach (Default)
 //   - quit
 //
-// on_force_close "quit"
+on_force_close "quit"
 
 // Configure the scroll back buffer size
 // This is the number of lines zellij stores for each pane in the scroll back
@@ -491,7 +491,7 @@ on_quit "quit"
 // mode_hints_when_bars_hidden false
 
 terminal {
-    font "MesloLGS Nerd Font"
+    font "Fira Code"
     terminal_requests "existing_session"
     font_size 10
 }

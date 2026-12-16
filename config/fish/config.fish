@@ -12,10 +12,10 @@ function __hist_prev_args
 end
 abbr -a '!*' --position anywhere -f __hist_prev_args
 
-function __cd_level
+function __cd_repeat_dot
     echo cd (string repeat -n (math (string length -- $argv[1]) - 1) ../)
 end
-abbr -a __cd_up -r '^\.\.+$' -f __cd_dot_repeat
+abbr -a __cd_up -r '^\.\.+$' -f __cd_repeat_dot
 
 function git-auth
     eval (ssh-agent -c)
