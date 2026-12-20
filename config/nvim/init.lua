@@ -1,5 +1,6 @@
--- LEADER
+-- GLOBALS
 
+vim.g.clipboard = 'wl-copy'
 vim.g.mapleader = ' '
 
 -- OPTIONS
@@ -10,18 +11,18 @@ for o, v in pairs({
   relativenumber = true,
   signcolumn = 'yes',
 
-  -- line wrap
+  -- line wraping
   breakindent = true,
   linebreak = true,
   wrap = false,
 
-  -- indents
+  -- indenting
   smartindent = true,
   expandtab = true,
   tabstop = 2,
   shiftwidth = 0,
 
-  -- search
+  -- searching
   ignorecase = true,
   infercase = true,
   smartcase = true,
@@ -29,6 +30,7 @@ for o, v in pairs({
   -- editing
   completeopt = 'menuone,noselect',
   confirm = true,
+  cmdheight = 0,
   cursorline = true,
   foldlevel = 99,
   laststatus = 3,
@@ -40,7 +42,7 @@ for o, v in pairs({
   list = true,
   listchars = 'nbsp:␣,tab:» ,trail:⸱',
 
-  -- splits
+  -- spliting
   splitbelow = true,
   splitright = true,
 
@@ -90,8 +92,11 @@ set('gy', '"+y', 'Yank to clipboard', { 'n', 'x' })
 set('gY', '"+y$', 'Yank till EOL to clipboard')
 set('gY', '"+y', 'Yank to clipboard', { 'x' })
 
-set(']w', '<C-w>w', 'Next window')
-set('[w', '<C-w>W', 'Previous window')
+set(']W', '<C-w>b', 'Go to last window')
+set('[W', '<C-w>t', 'Go to first window')
+
+set(']w', '<C-w>w', 'Go to next window')
+set('[w', '<C-w>W', 'Go to previous window')
 
 set('j', [[v:count == 0 ? 'gj' : 'j']], { expr = true }, { 'n', 'x' })
 set('k', [[v:count == 0 ? 'gk' : 'k']], { expr = true }, { 'n', 'x' })
