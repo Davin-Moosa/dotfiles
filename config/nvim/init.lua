@@ -70,27 +70,35 @@ local function set_l(suffix, rhs, opts, mode)
   set('<Leader>' .. suffix, rhs, opts, mode)
 end
 
+set('[P', '"+P', 'Put before cursor from clipboard')
+set(']P', '"+p', 'Put after cursor from clipboard')
+
+set('[p', 'P', 'Paste before cursor')
+set(']p', 'p', 'Paste after cursor')
+
+set('P', '[p', 'Paste before cursor with indent')
+set('p', ']p', 'Paste after cursor with indent')
+
+set('gP', '"+[p', 'Paste before cursor from clipboard with indent')
+set('gP', '"+p', 'Paste from clipboard', { 'x' })
+
+set('gp', '"+]p', 'Paste after cursor from clipboard with indent')
+set('gp', '"+p', 'Paste from clipboard', { 'x' })
+
+set('gy', '"+y', 'Yank to clipboard', { 'n', 'x' })
+
+set('gY', '"+y$', 'Yank till EOL to clipboard')
+set('gY', '"+y', 'Yank to clipboard', { 'x' })
+
+set(']w', '<C-w>w', 'Next window')
+set('[w', '<C-w>W', 'Previous window')
+
 set('j', [[v:count == 0 ? 'gj' : 'j']], { expr = true }, { 'n', 'x' })
 set('k', [[v:count == 0 ? 'gk' : 'k']], { expr = true }, { 'n', 'x' })
 
 set('grD', vim.lsp.buf.declaration, 'vim.lsp.buf.declaration()')
 set('grd', vim.lsp.buf.definition, 'vim.lsp.buf.definition()')
 set('grf', vim.lsp.buf.format, 'vim.lsp.buf.format()', { 'n', 'x' })
-
-set('gP', '"+P', 'Paste from system clipboard', { 'x' })
-set('gp', '"+p', 'Paste from system clipboard', { 'x' })
-
-set('gP', '"+P', 'Paste before cursor from system clipboard')
-set('gp', '"+p', 'Paste after cursor from system clipboard')
-
-set('gY', '"+Y', 'Yank to system clipboard', { 'x' })
-set('gy', '"+y', 'Yank to system clipboard', { 'n', 'x' })
-
-set('gY', '"+y$', 'Yank till EOL to system clipboard')
-
--- set up ] mappings
--- swap ]p and p and ]P is for sys clip
--- ]w is next window
 
 set_l('bd', '<Cmd>bdelete<CR>', 'Delete')
 set_l('bw', '<Cmd>bwipeout<CR>', 'Wipeout')
@@ -224,7 +232,7 @@ args_load(function()
         handle_path(function(path)
           vim.ui.open(path)
         end)
-      end, { buffer = buf, desc = 'Open filepath under cursor with the system handler' })
+      end, { buffer = buf, desc = 'Open filepath under cursor with system handler' })
       set('gy', function()
         handle_path(function(path)
           vim.fn.setreg(vim.v.register, path)
