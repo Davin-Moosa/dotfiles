@@ -88,6 +88,10 @@ set('gy', '"+y', 'Yank to system clipboard', { 'n', 'x' })
 
 set('gY', '"+y$', 'Yank till EOL to system clipboard')
 
+-- set up ] mappings
+-- swap ]p and p and ]P is for sys clip
+-- ]w is next window
+
 set_l('bd', '<Cmd>bdelete<CR>', 'Delete')
 set_l('bw', '<Cmd>bwipeout<CR>', 'Wipeout')
 
