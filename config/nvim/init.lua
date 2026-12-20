@@ -4,57 +4,57 @@ vim.g.mapleader = ' '
 
 -- OPTIONS
 
-local opt = vim.o
+for o, v in pairs({
+  -- status column
+  number = true,
+  relativenumber = true,
+  signcolumn = 'yes',
 
--- status column
-opt.number = true
-opt.relativenumber = true
-opt.signcolumn = 'yes'
+  -- line wrap
+  breakindent = true,
+  linebreak = true,
+  wrap = false,
 
--- line wrap
-opt.breakindent = true
-opt.linebreak = true
-opt.wrap = false
+  -- indents
+  smartindent = true,
+  expandtab = true,
+  tabstop = 2,
+  shiftwidth = 0,
 
--- indents
-opt.expandtab = true
-opt.shiftwidth = 2
-opt.smartindent = true
-opt.tabstop = 2
+  -- search
+  ignorecase = true,
+  infercase = true,
+  smartcase = true,
 
--- search
-opt.ignorecase = true
-opt.infercase = true
-opt.smartcase = true
+  -- editing
+  completeopt = 'menuone,noselect',
+  confirm = true,
+  cursorline = true,
+  foldlevel = 99,
+  laststatus = 3,
+  scrolloff = 5,
+  sidescrolloff = 5,
+  undofile = true,
 
--- editing
-opt.completeopt = 'menuone,noselect,popup'
-opt.confirm = true
-opt.cursorline = true
-opt.scrolloff = 5
-opt.sidescrolloff = 5
+  -- whitespace
+  list = true,
+  listchars = 'nbsp:␣,tab:» ,trail:⸱',
 
--- whitespace
-opt.list = true
-opt.listchars = 'nbsp:␣,tab:» ,trail:⸱,extends:›,precedes:‹'
+  -- splits
+  splitbelow = true,
+  splitright = true,
 
--- swap file
-opt.history = 20
-opt.undofile = true
-opt.updatetime = 2000
+  -- title
+  title = true,
+  titlestring = 'nvim %{expand("%:~:h")}',
 
--- splits
-opt.splitbelow = true
-opt.splitright = true
-
--- title
-opt.title = true
-opt.titlestring = 'nvim %{expand("%:~:h")}'
-
--- menus
-opt.pumborder = 'bold'
-opt.pumheight = 20
-opt.winborder = 'bold'
+  -- menus
+  pumheight = 20,
+  pumborder = 'bold',
+  winborder = 'bold',
+}) do
+  vim.o[o] = v
+end
 
 -- KEYMAPS
 
@@ -88,6 +88,9 @@ set('gy', '"+y', 'Yank to system clipboard', { 'n', 'x' })
 
 set('gY', '"+y$', 'Yank till EOL to system clipboard')
 
+set_l('bd', '<Cmd>bdelete<CR>', 'Delete')
+set_l('bw', '<Cmd>bwipeout<CR>', 'Wipeout')
+
 set_l('Dl', vim.diagnostic.setloclist, 'Set diagnostics location list')
 set_l('Dq', vim.diagnostic.setqflist, 'Set diagnostics quickfix list')
 
@@ -111,7 +114,7 @@ autocmd({ 'TextYankPost', 'TextPutPost'}, {
 
 vim.diagnostic.config({
   severity_sort = true,
-  virtual_text = { current_line = true },
+  virtual_text = true,
 })
 
 -- PLUGINS
@@ -248,12 +251,14 @@ args_load(function()
 
   set_l('pb', '<Cmd>Pick buffers<CR>', 'Buffers')
   set_l('pf', '<Cmd>Pick files<CR>', 'Files')
-  set_l('pg', '<Cmd>Pick grep_live<CR>', 'Grep live')
-  set_l('pH', '<Cmd>Pick help<CR>', 'Help')
+  set_l('pg', '<Cmd>Pick grep_live<CR>', 'Grep')
+  set_l('ph', '<Cmd>Pick help<CR>', 'Help')
   set_l('pr', '<Cmd>Pick resume<CR>', 'Resume')
 
-  -- SETUP EXTRA PICKER
+  -- Extra Pickers
   set_l('pB', '<Cmd>Pick buf_lines<CR>', 'Buffer Lines')
+  set_l('pC', '<Cmd>Pick commands<CR>', 'Commands')
+  set_l('pc', '<Cmd>Pick colorschemes<CR>', 'Color Schemes')
   set_l('pd', '<Cmd>Pick diagnostic<CR>', 'Diagnostics')
   set_l('pe', '<Cmd>Pick explorer<CR>', 'Explorer')
   set_l('pGb', '<Cmd>Pick git_branches<CR>', 'Branches')
@@ -265,15 +270,21 @@ args_load(function()
   set_l('pGfd', '<Cmd>Pick git_files scope="deleted"<CR>', 'Deleted')
   set_l('pGhu', '<Cmd>Pick git_hunks scope="unstaged"<CR>', 'Unstaged')
   set_l('pGhs', '<Cmd>Pick git_hunks scope="staged"<CR>', 'Staged')
-  set_l('pLc', '<Cmd>Pick list scope="change"<CR>', 'Change')
-  set_l('pLj', '<Cmd>Pick list scope="jump"<CR>', 'Jump')
-  set_l('pLl', '<Cmd>Pick list scope="location"<CR>', 'Location')
-  set_l('pLq', '<Cmd>Pick list scope="quickfix"<CR>', 'QuickFix')
-  set_l('pld', '<Cmd>Pick lsp scope="document_symbol"', 'Document symbols')
-  set_l('plw', '<Cmd>Pick lsp scope="workspace_symbol_live"', 'Workspace symbols live')
+  set_l('pk', '<Cmd>Pick keymaps<CR>', 'Keymaps')
+  set_l('plc', '<Cmd>Pick list scope="change"<CR>', 'Change')
+  set_l('plj', '<Cmd>Pick list scope="jump"<CR>', 'Jump')
+  set_l('pll', '<Cmd>Pick list scope="location"<CR>', 'Location')
+  set_l('plq', '<Cmd>Pick list scope="quickfix"<CR>', 'Quickfix')
+  set_l('pLd', '<Cmd>Pick lsp scope="document_symbol"<CR>', 'Document symbols')
+  set_l('pLw', '<Cmd>Pick lsp scope="workspace_symbol_live"<CR>', 'Workspace symbols live')
+  set_l('pM', '<Cmd>Pick manpages<CR>', 'Man Pages')
   set_l('pm', '<Cmd>Pick marks<CR>', 'Marks')
+  set_l('pO', '<Cmd>Pick options<CR>', 'Options')
   set_l('po', '<Cmd>Pick oldfiles<CR>', 'Old Files')
   set_l('pR', '<Cmd>Pick registers<CR>', 'Registers')
+  set_l('pt', '<Cmd>Pick treesitter<CR>', 'Tree-sitter')
+  set_l('p/', '<Cmd>Pick history scope="/"<CR>', 'Search History')
+  set_l('p:', '<Cmd>Pick history scope=":"<CR>', 'Command History')
 end)
 
 args_load(function()
@@ -299,15 +310,6 @@ end)
 
 later(function()
   require('mini.align').setup()
-end)
-
-later(function()
-  require('mini.bracketed').setup()
-end)
-
-later(function()
-  set_l('bd', '<Cmd>bdelete<CR>', 'Delete')
-  set_l('bw', '<Cmd>bwipeout<CR>', 'Wipeout')
 end)
 
 later(function()
@@ -544,9 +546,8 @@ args_load(function()
       vim.treesitter.start()
 
       -- folds
-      vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-      vim.wo.foldmethod = 'expr'
-      vim.wo.foldlevel = 99
+      vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+      vim.wo[0][0].foldmethod = 'expr'
 
       -- indents
       local lang = vim.treesitter.language.get_lang(ev.match)
