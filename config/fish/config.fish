@@ -30,6 +30,7 @@ abbr -a ls 'eza --icons --group-directories-first -lh'
 abbr -a vi 'nvim'
 abbr -a vim 'nvim'
 
+set -g fish_greeting
 set -g fish_key_bindings fish_vi_key_bindings
 
 set -gx EDITOR nvim

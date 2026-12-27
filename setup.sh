@@ -7,22 +7,37 @@ pkgs=(
   eza
   fish
   fzf
+  fd
+  sd
   godot-mono
   keyd
-  libreoffice-fresh-en-za
   proton-vpn-gtk-app
   ruff
   neovim-nightly-bin
   steam
+  ttf-fira-code
   tealdeer
   tree-sitter-cli
   uv
   wl-clipboard
-  zellij
   zoxide
 )
 
 sudo pacman -Syu --needed "${pkgs[@]}"
+
+sd -p 'quiet' 'systemd.zram=0 zswap.enabled=1 zswap.compressor=lz4 acpi_backlight=native quiet' /etc/default/limine
+sd -p '^MODULES=\((.*)\)' 'MODULES=(${1} lz4)' /etc/mkinitcpio.conf
+read -r -p "Update system? [y/N] " confirm
+if [[ $confirm =~ ^[yY]$ ]]; then
+  sudo sd 'quiet' 'systemd.zram=0 zswap.enabled=1 zswap.compressor=lz4 acpi_backlight=native quiet' /etc/default/limine
+  sudo sd '^MODULES=\((.*)\)' 'MODULES=(${1} lz4)' /etc/mkinitcpio.conf
+  sudo touch /etc/udev/rules.d/30-zram.rules
+  sudo limine-mkinitcpio
+else
+  echo "Cancelled"
+fi
+
+sudo pacman -Rns btrfs-assistant
 
 chsh -s /usr/bin/fish
 sudo pkgfile -u
@@ -35,7 +50,6 @@ confs=(
   fish
   git
   nvim
-  zellij
 )
 if [ -d "$dotdir" ]; then
   for conf in "${confs[@]}"; do
